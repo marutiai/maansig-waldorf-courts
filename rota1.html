@@ -6,7 +6,7 @@ h1{font-size:20px}h2{font-size:17px;margin:4px 0 8px}.court{display:grid;grid-te
 <body><main><h1>🏸 1-court rotation</h1>
 <div class="card"><h2 id="rn"></h2><div id="court"></div><div id="sit" class="muted" style="margin-top:10px"></div>
 <button class="big" id="next">Next game ▶</button><button class="big ghost" id="undo">↩ Undo last game</button></div>
-<div class="card"><h2>Players <span class="muted">(tap name to mark away/back)</span></h2><div id="pl"></div>
+<div class="card"><h2>Players <span class="muted">(tap name = away/back, ✏️ = rename)</span></h2><div id="pl"></div>
 <div style="margin-top:8px"><input id="nn" placeholder="Add player"> <button class="ghost" id="add">Add</button></div></div>
 <div class="card"><button class="big ghost" id="reset" style="color:#b03a2e">Reset all</button></div></main>
 <script>
@@ -23,7 +23,10 @@ function draw(){if(!cur||cur.some(t=>t.some(n=>{const p=S.players.find(q=>q.name
   $('rn').textContent='Game '+(S.hist.length+1)+' – on court';
   $('court').innerHTML=cur?`<div class="court"><div class="team">${esc(cur[0][0])}<br>${esc(cur[0][1])}</div><div class="vs">vs</div><div class="team">${esc(cur[1][0])}<br>${esc(cur[1][1])}</div></div>`:'<p class="muted">Need at least 4 players here.</p>';
   const on=cur?cur.flat():[];$('sit').textContent='Sitting out: '+(S.players.filter(p=>!p.away&&!on.includes(p.name)).map(p=>p.name).join(', ')||'nobody');
-  $('pl').innerHTML=S.players.map((p,i)=>`<div class="p ${p.away?'off':''}" data-i="${i}"><span>${esc(p.name)}${p.away?' (away)':''}</span><span class="muted">${p.games} played</span></div>`).join('');
+  $('pl').innerHTML=S.players.map((p,i)=>`<div class="p ${p.away?'off':''}" data-i="${i}"><span>${esc(p.name)}${p.away?' (away)':''}</span><span class="muted">${p.games} played <button class="ghost" data-r="${i}" style="padding:6px 10px;margin-left:6px">✏️</button></span></div>`).join('');
+  document.querySelectorAll('[data-r]').forEach(b=>b.onclick=e=>{e.stopPropagation();const p=S.players[+b.dataset.r],o=p.name,n=(prompt('New name for '+o,o)||'').trim();
+    if(!n||n===o)return;if(S.players.some(q=>q.name===n)){alert('That name is already used');return;}
+    p.name=n;const f=t=>t.map(x=>x===o?n:x);S.hist.forEach(h=>h.teams=h.teams.map(f));if(cur)cur=cur.map(f);draw();});
   document.querySelectorAll('[data-i]').forEach(d=>d.onclick=()=>{const p=S.players[+d.dataset.i];p.away=!p.away;if(!p.away){const m=Math.min(...S.players.filter(q=>!q.away&&q!==p).map(q=>q.games));if(isFinite(m)&&p.games<m)p.games=m;}draw();});}
 $('next').onclick=()=>{if(!cur)return;const r=S.hist.length;cur.flat().forEach(n=>{const p=S.players.find(q=>q.name===n);p.games++;p.last=r;});S.hist.push({teams:cur});cur=null;draw();};
 $('undo').onclick=()=>{const h=S.hist.pop();if(!h)return;h.teams.flat().forEach(n=>{const p=S.players.find(q=>q.name===n);if(p){p.games--;const prev=S.hist.map((x,i)=>x.teams.flat().includes(n)?i:-1).filter(i=>i>=0);p.last=prev.length?prev[prev.length-1]:-1;}});cur=h.teams;S.cur=cur;save();draw();};
