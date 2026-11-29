@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1-court rota</title>
+<style>body{font-family:system-ui;margin:0;background:#f4f6f8;color:#1c2833}main{max-width:520px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0002}
+h1{font-size:20px}h2{font-size:17px;margin:4px 0 8px}.court{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;font-size:19px;font-weight:600}
+.team{background:#eaf2fb;border-radius:10px;padding:10px}.vs{color:#888}button{font-size:16px;border-radius:10px;border:0;padding:12px;cursor:pointer}.big{width:100%;background:#1f618d;color:#fff;margin-top:8px}.ghost{background:#eef1f4;color:#1c2833}
+.p{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee}.p.off{opacity:.4}.muted{color:#7f8c8d;font-size:14px}input{font-size:16px;padding:10px;border-radius:10px;border:1px solid #ccc;width:65%}</style></head>
+<body><main><h1>🏸 1-court rotation</h1>
+<div class="card"><h2 id="rn"></h2><div id="court"></div><div id="sit" class="muted" style="margin-top:10px"></div>
+<button class="big" id="next">Next game ▶</button><button class="big ghost" id="undo">↩ Undo last game</button></div>
+<div class="card"><h2>Players <span class="muted">(tap name to mark away/back)</span></h2><div id="pl"></div>
+<div style="margin-top:8px"><input id="nn" placeholder="Add player"> <button class="ghost" id="add">Add</button></div></div>
+<div class="card"><button class="big ghost" id="reset" style="color:#b03a2e">Reset all</button></div></main>
+<script>
+const K='wf-rota1';let S=JSON.parse(localStorage.getItem(K)||'null')||{players:[],hist:[]};
+if(location.hash.startsWith('#setup=')){try{const n=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(7)))));S={players:n.map(x=>({name:x,games:0,last:-1,away:false})),hist:[]};history.replaceState(null,'',location.pathname);}catch(e){}}
+const save=()=>localStorage.setItem(K,JSON.stringify(S)),$=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+function pc(a,b){let c=0;S.hist.forEach(h=>h.teams.forEach(t=>{if(t.includes(a)&&t.includes(b))c++;}));return c;}
+function pick(){const r=S.hist.length,av=S.players.filter(p=>!p.away);if(av.length<4)return null;
+  const sh=av.map(p=>({p,k:Math.random()})).sort((x,y)=>(x.p.games-y.p.games)||(x.p.last-y.p.last)||(x.k-y.k)).slice(0,4).map(x=>x.p.name);
+  const opts=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]].map(o=>o.map(t=>t.map(i=>sh[i])));
+  opts.sort((x,y)=>(pc(...x[0])+pc(...x[1]))-(pc(...y[0])+pc(...y[1]))||Math.random()-.5);return opts[0];}
+let cur=S.cur||null;
+function draw(){if(!cur||cur.some(t=>t.some(n=>{const p=S.players.find(q=>q.name===n);return !p||p.away;})))cur=pick();S.cur=cur;save();
+  $('rn').textContent='Game '+(S.hist.length+1)+' – on court';
+  $('court').innerHTML=cur?`<div class="court"><div class="team">${esc(cur[0][0])}<br>${esc(cur[0][1])}</div><div class="vs">vs</div><div class="team">${esc(cur[1][0])}<br>${esc(cur[1][1])}</div></div>`:'<p class="muted">Need at least 4 players here.</p>';
+  const on=cur?cur.flat():[];$('sit').textContent='Sitting out: '+(S.players.filter(p=>!p.away&&!on.includes(p.name)).map(p=>p.name).join(', ')||'nobody');
+  $('pl').innerHTML=S.players.map((p,i)=>`<div class="p ${p.away?'off':''}" data-i="${i}"><span>${esc(p.name)}${p.away?' (away)':''}</span><span class="muted">${p.games} played</span></div>`).join('');
+  document.querySelectorAll('[data-i]').forEach(d=>d.onclick=()=>{const p=S.players[+d.dataset.i];p.away=!p.away;if(!p.away){const m=Math.min(...S.players.filter(q=>!q.away&&q!==p).map(q=>q.games));if(isFinite(m)&&p.games<m)p.games=m;}draw();});}
+$('next').onclick=()=>{if(!cur)return;const r=S.hist.length;cur.flat().forEach(n=>{const p=S.players.find(q=>q.name===n);p.games++;p.last=r;});S.hist.push({teams:cur});cur=null;draw();};
+$('undo').onclick=()=>{const h=S.hist.pop();if(!h)return;h.teams.flat().forEach(n=>{const p=S.players.find(q=>q.name===n);if(p){p.games--;const prev=S.hist.map((x,i)=>x.teams.flat().includes(n)?i:-1).filter(i=>i>=0);p.last=prev.length?prev[prev.length-1]:-1;}});cur=h.teams;S.cur=cur;save();draw();};
+$('add').onclick=()=>{const n=$('nn').value.trim();if(!n||S.players.some(p=>p.name===n))return;const av=S.players.filter(p=>!p.away);S.players.push({name:n,games:av.length?Math.min(...av.map(p=>p.games)):0,last:S.hist.length-1,away:false});$('nn').value='';draw();};
+$('reset').onclick=()=>{if(confirm('Reset everything?')){S.players.forEach(p=>{p.games=0;p.last=-1;});S.hist=[];cur=null;draw();}};
+draw();
+</script></body></html>
