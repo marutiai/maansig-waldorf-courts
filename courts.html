@@ -177,21 +177,28 @@ function setSport(sp){sport=sp;const fb=sp==='fb';D=fb?DF:DB;VS=fb?VSF:VSB;venue
   $('fbNote').style.display=fb?'':'none';draw();}
 const unit=n=>sport==='fb'?(n>=2?'full pitch':'half pitch'):n+' court'+(n>1?'s':'');
 const unitS=n=>sport==='fb'?(n>=2?'full':'half'):'×'+n;
-function clipFb(s){if(['Sat','Sun'].includes(s[1]))return s;const[a,b]=span(s),A=Math.max(a,19*60),B=Math.min(b,21*60);if(B-A<55)return null;const t=[...s];t[3]=fmt24(A)+'-'+fmt24(B);return t;}
+function clipFb(s){if(['Sat','Sun'].includes(s[1]))return s;const[a,b]=span(s),A=Math.max(a,19*60),B=Math.min(b,21*60);if(B-A<55)return null;const t=[...s];t[3]=fmt24(A)+'-'+fmt24(B);t.p=s.p;return t;}
 function merged(list){   // join back-to-back slots (gap ≤ 5 min) at the same venue; courts = fewest free across the run
   const g={}; list.forEach(s=>(g[s[0]+'|'+s[2]]=g[s[0]+'|'+s[2]]||[]).push(s)); const out=[];
   for (const k in g){ const a=g[k].map(s=>({s,r:span(s)})).sort((x,y)=>x.r[0]-y.r[0]); let c=null;
-    for (const x of a){ if(c && x.r[0]-c.e<=5){ c.e=Math.max(c.e,x.r[1]); c.n=Math.min(c.n,x.s[4]); }
-      else { if(c) out.push(c); c={s:x.s,b:x.r[0],e:x.r[1],n:x.s[4]}; } }
+    for (const x of a){ if(c && x.r[0]-c.e<=5){ c.e=Math.max(c.e,x.r[1]); c.n=Math.min(c.n,x.s[4]); c.p.push([x.r[0],x.r[1],x.s[4]]); }
+      else { if(c) out.push(c); c={s:x.s,b:x.r[0],e:x.r[1],n:x.s[4],p:[[x.r[0],x.r[1],x.s[4]]]}; } }
     if(c) out.push(c); }
-  return out.map(c=>{const t=[...c.s]; t[3]=fmt24(c.b)+'-'+fmt24(c.e); t[4]=c.n; return t;});
+  return out.map(c=>{const t=[...c.s]; t[3]=fmt24(c.b)+'-'+fmt24(c.e); t[4]=c.n; t.p=c.p; return t;});
+}
+function pieces(t){ // show a joined run as its parts when the free-court count changes (e.g. 11:30–13:30 ×2, 13:30–16:00 ×4)
+  if(!t.p)return[t]; const[A,B]=span(t),q=[];
+  for(const[a0,b0,n] of t.p){const a=Math.max(a0,A),b=Math.min(b0,B); if(b<=a)continue; const l=q[q.length-1];
+    if(l&&l.n===n&&a-l.e<=5) l.e=Math.max(l.e,b); else q.push({b:a,e:b,n}); }
+  if(q.length<=1)return[t];
+  return q.map(x=>{const u=[...t]; u[3]=fmt24(x.b)+'-'+fmt24(x.e); u[4]=x.n; return u;});
 }
 const fmt24=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 function rows(){
   let r=D.filter(s=>venues.has(s[2])&&s[4]>=minC);
   if (dur) r=merged(r);
   if (fits) r=sport==='fb'?r.map(clipFb).filter(Boolean):r.filter(s=>['Sat','Sun'].includes(s[1])||span(s)[1]>19*60+30);
-  return dur?r.filter(s=>{const[a,b]=span(s),need=sport==='fb'&&dur===60?55:dur;return dur>120 ? b-a>120 : b-a>=need;}):r;
+  return dur?r.filter(s=>{const[a,b]=span(s),need=sport==='fb'&&dur===60?55:dur;return dur>120 ? b-a>120 : b-a>=need;}).flatMap(pieces):r;
 }
 function controls(){
   $('venues').innerHTML=VS.map(v=>`<button class="chip ${venues.has(v)?'on':''}" data-v="${v}" style="${venues.has(v)?'background:'+COL[v]+';border-color:'+COL[v]:''}">${v}</button>`).join('');
