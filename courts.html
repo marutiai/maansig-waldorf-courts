@@ -250,7 +250,7 @@ function renderPlan(){
 }
 let openK=null;
 function draw(){
-  const t=new Date(); if(!cur){cur=view==='month'?new Date(t.getFullYear(),t.getMonth(),1):new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7));}
+  const t=new Date(); if(!cur){const nm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1).getDate()===1?1:0;cur=view==='month'?new Date(t.getFullYear(),t.getMonth()+nm,1):new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7));}
   if(view==='month'&&cur.getDate()!==1) cur=new Date(cur.getFullYear(),cur.getMonth(),1);
   if(view==='week'&&cur.getDate()===1&&(cur.getDay()+6)%7) cur=new Date(cur.getTime()-((cur.getDay()+6)%7)*864e5);
   controls(); const by=byDay(), lanes=VS.filter(v=>venues.has(v)), today=iso(t);
