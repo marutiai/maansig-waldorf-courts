@@ -47,6 +47,8 @@ main{padding:10px;max-width:1100px;margin:auto}
 .tlab{position:relative}
 .tlab div{position:absolute;right:6px;font-size:12px;color:#5d6d7e;transform:translateY(-50%)}
 .blk2{position:absolute;border-radius:6px;color:#fff;padding:4px 6px;font-size:13px;font-weight:600;line-height:1.25;min-height:44px;z-index:1;box-shadow:0 0 0 1px #fff}
+.cc{color:#0b2a6f;font-weight:800}
+.blk2 .cc{background:#fff;border-radius:4px;padding:0 4px}
 .blk2 small{display:block;font-weight:400;font-size:11px;opacity:.9}
 /* day modal */
 #dayModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;overflow:auto}
@@ -241,7 +243,7 @@ function renderPlan(){
     const ok=l.length>=target;
     return `<div class="wk"><div class="hd"><span>Week of ${md.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><span class="${ok?'ok':'need'}">${l.length}/${target} ${ok?'✓':'· need '+(target-l.length)+' more'}</span></div>
       ${l.map(s=>{const[a,b]=span(s),hrs=(b-a)/60,r=rate(s),c=r?r*minC*hrs:null; if(c)tot+=c;
-        return `<div class="pk" style="border-color:${COL[s[2]]}"><span>${new Date(s[0]+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})} · <b>${rng(a,b)}</b> · ${s[2]} (${unit(s[4])} free)${c?` · ≈£${c.toFixed(0)}`:''}</span><button data-un="${esc(keyOf(s))}">✕</button></div>`;}).join('')}</div>`;}).join('');
+        return `<div class="pk" style="border-color:${COL[s[2]]}"><span>${new Date(s[0]+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'})} · <b>${rng(a,b)}</b> · ${s[2]} (<b class="cc">${unit(s[4])}</b> free)${c?` · ≈£${c.toFixed(0)}`:''}</span><button data-un="${esc(keyOf(s))}">✕</button></div>`;}).join('')}</div>`;}).join('');
   const mini=localStorage.getItem('wfPlanMin')==='1';
   $('plan').innerHTML=`<h2 id="planHd" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center">🗓 My plan${ps.length?` (${ps.length})`:''}<span style="font-size:14px;font-weight:normal">${mini?'▸ Show':'▾ Hide'}</span></h2>
     ${mini?'':`<div class="chips"><span class="lbl">Games per week</span>${[1,2,3,4,5].map(n=>`<button class="chip ${target===n?'on':''}" data-t="${n}">${n}</button>`).join('')}</div>
@@ -269,7 +271,7 @@ function draw(){
     for(let d=1;d<=n;d++){const k=iso(new Date(cur.getFullYear(),cur.getMonth(),d)),sl=(by[k]||[]).slice().sort((x,y)=>span(x)[0]-span(y)[0]);
       h+=`<div class="cell ${k<today?'past':''} ${k===today?'today':''}" data-d="${k}"><div class="dn">${d}</div>
         ${gamesOn(k).map(g=>`<div class="gm"><b>⭐ ${rng(mins(g[1]),mins(g[2]))}</b><span>${esc(g[3])}</span></div>`).join('')}
-        ${sl.map(s=>{const[a,b]=span(s);return `<div class="mc ${picks[keyOf(s)]?'picked':''}" data-k="${esc(keyOf(s))}" style="background:${COL[s[2]]}22;border-color:${COL[s[2]]}"><b>${rng(a,b)}</b><span>${unit(s[4])}</span></div>`;}).join('')}</div>`;}
+        ${sl.map(s=>{const[a,b]=span(s);return `<div class="mc ${picks[keyOf(s)]?'picked':''}" data-k="${esc(keyOf(s))}" style="background:${COL[s[2]]}22;border-color:${COL[s[2]]}"><b>${rng(a,b)}</b><span class="cc">${unit(s[4])}</span></div>`;}).join('')}</div>`;}
     $('view').innerHTML=`<div class="mgrid">${h}</div>`;
   } else {
     const days=[...Array(7)].map((_,i)=>new Date(cur.getTime()+i*864e5));
@@ -278,7 +280,7 @@ function draw(){
     let g=`<div class="tgrid" style="grid-template-columns:44px repeat(7,minmax(92px,1fr))"><div class="th"></div>`;
     g+=days.map(d=>`<div class="th" data-d="${iso(d)}">${d.toLocaleDateString('en-GB',{weekday:'short'})}<small>${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'short'})}</small></div>`).join('');
     g+=`<div class="tlab" style="height:${H}px">${[...Array(H1-H0+1)].map((_,i)=>`<div style="top:${i*HP}px">${hlab(H0+i)}</div>`).join('')}</div>`;
-    g+=days.map(d=>{const k=iso(d);return `<div class="tcol" style="height:${H}px;${k<today?'opacity:.4':''}" data-d="${k}">${[...Array(H1-H0)].map((_,i)=>`<div class="hrl" style="top:${i*HP}px"></div>`).join('')}${blocks(by[k]||[],lanes,'blk2',(s,a,b)=>`${AB[s[2]]} ${unitS(s[4])}<small>${rng(a,b)}</small>`)}${gameBlocks(k)}</div>`;}).join('');
+    g+=days.map(d=>{const k=iso(d);return `<div class="tcol" style="height:${H}px;${k<today?'opacity:.4':''}" data-d="${k}">${[...Array(H1-H0)].map((_,i)=>`<div class="hrl" style="top:${i*HP}px"></div>`).join('')}${blocks(by[k]||[],lanes,'blk2',(s,a,b)=>`${AB[s[2]]} <span class="cc">${unitS(s[4])}</span><small>${rng(a,b)}</small>`)}${gameBlocks(k)}</div>`;}).join('');
     $('view').innerHTML=g+'</div>';
   }
   document.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>openDay(e.dataset.d));
@@ -297,7 +299,7 @@ function openDay(k){ openK=k;
   g+=lanes.map(v=>`<div class="tcol" style="height:${H}px">${[...Array(H1-H0)].map((_,i)=>`<div class="hrl" style="top:${i*HP}px"></div>`).join('')}${blocks(sl.filter(s=>s[2]===v),[v],'blk2',(s,a,b)=>`${unit(s[4])} free<small>${rng(a,b)}</small>`)}</div>`).join('');
   $('dGrid').innerHTML=g+'</div>';
   const gl=gamesOn(k).map(g=>`<div class="row" style="border-left-color:#1c2833;background:#1c2833;color:#fff"><b>⭐ ${rng(mins(g[1]),mins(g[2]))}</b><span>${esc(g[4])}</span><span>${esc(g[3])}</span></div>`).join('');
-  $('dList').innerHTML=gl+(sl.length?sl.map(s=>{const[a,b]=span(s);return `<div class="row ${picks[keyOf(s)]?'picked':''}" data-k="${esc(keyOf(s))}" style="border-left-color:${COL[s[2]]};cursor:pointer"><b>${rng(a,b)}</b><span>${s[2]}</span><span><b>${unit(s[4])}</b> · ${s[5]}</span></div>`;}).join(''):'<p class="muted">Nothing free for these filters.</p>');
+  $('dList').innerHTML=gl+(sl.length?sl.map(s=>{const[a,b]=span(s);return `<div class="row ${picks[keyOf(s)]?'picked':''}" data-k="${esc(keyOf(s))}" style="border-left-color:${COL[s[2]]};cursor:pointer"><b>${rng(a,b)}</b><span>${s[2]}</span><span><b class="cc">${unit(s[4])}</b> · ${s[5]}</span></div>`;}).join(''):'<p class="muted">Nothing free for these filters.</p>');
   document.querySelectorAll('#dayModal [data-k]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePick(e.dataset.k);});
   $('dayModal').style.display='block'; window.scrollTo(0,0);
 }
