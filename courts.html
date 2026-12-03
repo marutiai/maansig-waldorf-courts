@@ -32,6 +32,8 @@ main{padding:10px;max-width:1100px;margin:auto}
 .mc{border:2px solid;border-radius:6px;padding:3px 4px;line-height:1.2}
 .mc b{display:block;font-size:13px}
 .mc span{font-size:11px;color:#34495e}
+.mc .vn{display:block;text-align:right;font-size:10px;font-weight:700;margin-top:1px}
+.blk2 .vn2{position:absolute;right:4px;bottom:2px;font-size:10px;font-weight:700;opacity:.95}
 .cell.past{opacity:.35}
 .cell.today{outline:3px solid #1f4e79}
 .cell .dn{font-weight:700;font-size:16px;margin:0 0 2px 2px}
@@ -159,6 +161,7 @@ main{padding:10px;max-width:1100px;margin:auto}
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COL={'Royal Docks 3G':'#117a65','GGS pitch':'#ca6f1e','Royal Docks':'#2e6fb7','Bow School':'#8e44ad','Somers Town':'#1e8449',"George Green's":'#d68910','In2Sports':'#c0392b','Borough Academy':'#16a085'};
+const VNAME={'Royal Docks 3G':'Royal Docks 3G','GGS pitch':'GGS pitch','Royal Docks':'Royal Docks','Bow School':'Bow','Somers Town':'Somers Town',"George Green's":'GGS','In2Sports':'In2Sports','Borough Academy':'Borough'};
 const AB={'Royal Docks 3G':'RD 3G','GGS pitch':'GG pitch','Royal Docks':'RD','Bow School':'Bow','Somers Town':'ST',"George Green's":'GG','In2Sports':'In2','Borough Academy':'BA'};
 const VSF=['Royal Docks 3G','GGS pitch'],VSB=Object.keys(COL).filter(v=>!VSF.includes(v));let VS=VSB,sport='bd',DB=[],DF=[],venB=new Set(VSB),venF=new Set(VSF),fbUpd='',bdUpd='';
 const H0=8,H1=22;              // timeline 08:00–22:00
@@ -271,7 +274,7 @@ function draw(){
     for(let d=1;d<=n;d++){const k=iso(new Date(cur.getFullYear(),cur.getMonth(),d)),sl=(by[k]||[]).slice().sort((x,y)=>span(x)[0]-span(y)[0]);
       h+=`<div class="cell ${k<today?'past':''} ${k===today?'today':''}" data-d="${k}"><div class="dn">${d}</div>
         ${gamesOn(k).map(g=>`<div class="gm"><b>⭐ ${rng(mins(g[1]),mins(g[2]))}</b><span>${esc(g[3])}</span></div>`).join('')}
-        ${sl.map(s=>{const[a,b]=span(s);return `<div class="mc ${picks[keyOf(s)]?'picked':''}" data-k="${esc(keyOf(s))}" style="background:${COL[s[2]]}22;border-color:${COL[s[2]]}"><b>${rng(a,b)}</b><span class="cc">${unit(s[4])}</span></div>`;}).join('')}</div>`;}
+        ${sl.map(s=>{const[a,b]=span(s);return `<div class="mc ${picks[keyOf(s)]?'picked':''}" data-k="${esc(keyOf(s))}" style="background:${COL[s[2]]}22;border-color:${COL[s[2]]}"><b>${rng(a,b)}</b><span class="cc">${unit(s[4])}</span><span class="vn" style="color:${COL[s[2]]}">${VNAME[s[2]]||s[2]}</span></div>`;}).join('')}</div>`;}
     $('view').innerHTML=`<div class="mgrid">${h}</div>`;
   } else {
     const days=[...Array(7)].map((_,i)=>new Date(cur.getTime()+i*864e5));
@@ -280,7 +283,7 @@ function draw(){
     let g=`<div class="tgrid" style="grid-template-columns:44px repeat(7,minmax(92px,1fr))"><div class="th"></div>`;
     g+=days.map(d=>`<div class="th" data-d="${iso(d)}">${d.toLocaleDateString('en-GB',{weekday:'short'})}<small>${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'short'})}</small></div>`).join('');
     g+=`<div class="tlab" style="height:${H}px">${[...Array(H1-H0+1)].map((_,i)=>`<div style="top:${i*HP}px">${hlab(H0+i)}</div>`).join('')}</div>`;
-    g+=days.map(d=>{const k=iso(d);return `<div class="tcol" style="height:${H}px;${k<today?'opacity:.4':''}" data-d="${k}">${[...Array(H1-H0)].map((_,i)=>`<div class="hrl" style="top:${i*HP}px"></div>`).join('')}${blocks(by[k]||[],lanes,'blk2',(s,a,b)=>`${AB[s[2]]} <span class="cc">${unitS(s[4])}</span><small>${rng(a,b)}</small>`)}${gameBlocks(k)}</div>`;}).join('');
+    g+=days.map(d=>{const k=iso(d);return `<div class="tcol" style="height:${H}px;${k<today?'opacity:.4':''}" data-d="${k}">${[...Array(H1-H0)].map((_,i)=>`<div class="hrl" style="top:${i*HP}px"></div>`).join('')}${blocks(by[k]||[],lanes,'blk2',(s,a,b)=>`<span class="cc">${unitS(s[4])}</span><small>${rng(a,b)}</small><span class="vn2">${VNAME[s[2]]||s[2]}</span>`)}${gameBlocks(k)}</div>`;}).join('');
     $('view').innerHTML=g+'</div>';
   }
   document.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>openDay(e.dataset.d));
