@@ -167,9 +167,9 @@ main{padding:10px;max-width:1100px;margin:auto}
 <script>
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const COL={'Royal Docks 3G':'#117a65','GGS pitch':'#ca6f1e','Royal Docks':'#2e6fb7','Bow School':'#8e44ad','Somers Town':'#1e8449',"George Green's":'#d68910','In2Sports':'#c0392b','Borough Academy':'#16a085'};
-const VNAME={'Royal Docks 3G':'Royal Docks 3G','GGS pitch':'GGS pitch','Royal Docks':'Royal Docks','Bow School':'Bow','Somers Town':'Somers Town',"George Green's":'GGS','In2Sports':'In2Sports','Borough Academy':'Borough'};
-const AB={'Royal Docks 3G':'RD 3G','GGS pitch':'GG pitch','Royal Docks':'RD','Bow School':'Bow','Somers Town':'ST',"George Green's":'GG','In2Sports':'In2','Borough Academy':'BA'};
+const COL={'Royal Docks 3G':'#117a65','GGS pitch':'#ca6f1e','Royal Docks':'#2e6fb7','Bow School':'#8e44ad','Somers Town':'#1e8449',"George Green's":'#d68910','In2Sports':'#c0392b','Borough Academy':'#16a085','LSBU':'#d63384'};
+const VNAME={'Royal Docks 3G':'Royal Docks 3G','GGS pitch':'GGS pitch','Royal Docks':'Royal Docks','Bow School':'Bow','Somers Town':'Somers Town',"George Green's":'GGS','In2Sports':'In2Sports','Borough Academy':'Borough','LSBU':'LSBU'};
+const AB={'Royal Docks 3G':'RD 3G','GGS pitch':'GG pitch','Royal Docks':'RD','Bow School':'Bow','Somers Town':'ST',"George Green's":'GG','In2Sports':'In2','Borough Academy':'BA','LSBU':'LSBU'};
 const VSF=['Royal Docks 3G','GGS pitch'],VSB=Object.keys(COL).filter(v=>!VSF.includes(v));let VS=VSB,sport='bd',DB=[],DF=[],venB=new Set(VSB),venF=new Set(VSF),fbUpd='',bdUpd='';
 const H0=8,H1=22;              // timeline 08:00–22:00
 let G=[],ours=true,D=[],venues=venB,fits=true,dur=+(localStorage.getItem('wfDur')||120),minC=2,view='month',cur=null;
