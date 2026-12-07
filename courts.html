@@ -128,7 +128,7 @@ button,.chip,select,input{font-family:inherit}
 .bar,#plan,#notesBox,#vt .card,#fb .card,#pt .card,.bkform,.tgrid,.list .row,.cell,#fb .sl,#dayModal .box{background:var(--cream);border:3px solid var(--navy);box-shadow:5px 5px 0 var(--navy);color:var(--ink)}
 .bar{border-radius:22px}#plan,#notesBox,#vt .card,#fb .card,#pt .card,.tgrid,#dayModal .box{border-radius:24px}
 .cell,.list .row,#fb .sl,.bkform{border-radius:16px;box-shadow:3px 3px 0 var(--navy)}
-.cell{padding:6px}.cell.today{outline:none;background:#f2c94c}
+.cell{padding:6px}.cell.today{outline:5px solid #f2c94c;background:#fff}
 .bar button,.pk button,#dayModal h2 button,.bkbtn,#pt .btn,#vt button,#fb .fc button,#pt .opts button,#notesBox .sz button,.cb{border:3px solid var(--navy)!important;background:#fff;color:var(--ink);border-radius:22px;font-family:inherit;box-shadow:none}
 #pt .btn.pri,#pt .opts button.on,#vt .flt button.on,#fb .fc button.on{background:#f2c94c!important;color:var(--ink)!important;border-color:var(--navy)}
 .bkbtn{background:#d7e36a}
@@ -142,6 +142,11 @@ input,select,textarea,#vt input,#vt select,#vt textarea,#pt input[type=number],#
 .muted,.lbl.muted{color:var(--mut)}
 .picked{outline:4px solid #f2c94c}
 #wrap .bar,.bar{padding:10px 14px;min-height:64px}.bar button{height:44px!important;width:48px;padding:0;justify-content:center}
+#venues .chip.on{color:#fff;border-color:var(--navy)!important}
+.gm{background:#f2c94c;color:#14233a;border:2px solid #23405f}.bk{background:#d7e36a;color:#14233a;border:2px solid #23405f}
+.list .row.booked{background:#d7e36a;color:#14233a;border-left-color:#23405f}.list .row.booked button{background:#fff;color:#14233a}
+.blk2 .cc{color:#14233a}.ok{color:#3d7a4a}.bkbtn{color:#14233a}
+.mc{background-clip:padding-box}.mc span,.mc b{color:#14233a}
 @media(max-width:700px){header h1{font-size:30px}}
 </style></head><body>
 <header><h1 id="ttl">🏸 Waldorf Court Calendar</h1><p id="upd"></p><div class="tabs"><button id="tCal" class="on">📅 Calendar</button><button id="tPro">💷 Profit</button><button id="tVen">📍 Venues</button><button id="tFb">⚽ Football</button></div></header>
@@ -200,7 +205,7 @@ input,select,textarea,#vt input,#vt select,#vt textarea,#pt input[type=number],#
 <script>
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const COL={'Royal Docks 3G':'#117a65','GGS pitch':'#ca6f1e','Royal Docks':'#2e6fb7','Bow School':'#8e44ad','Somers Town':'#1e8449',"George Green's":'#d68910','In2Sports':'#c0392b','Borough Academy':'#16a085','LSBU':'#d63384'};
+const COL={'Royal Docks 3G':'#2f6f6a','GGS pitch':'#b8683a','Royal Docks':'#3f7fa6','Bow School':'#8a6a9c','Somers Town':'#4f8a5b',"George Green's":'#c98f1f','In2Sports':'#c4604a','Borough Academy':'#3a9a94','LSBU':'#d27a92'};
 const VNAME={'Royal Docks 3G':'Royal Docks 3G','GGS pitch':'GGS pitch','Royal Docks':'Royal Docks','Bow School':'Bow','Somers Town':'Somers Town',"George Green's":'GGS','In2Sports':'In2Sports','Borough Academy':'Borough','LSBU':'LSBU'};
 const AB={'Royal Docks 3G':'RD 3G','GGS pitch':'GG pitch','Royal Docks':'RD','Bow School':'Bow','Somers Town':'ST',"George Green's":'GG','In2Sports':'In2','Borough Academy':'BA','LSBU':'LSBU'};
 const VSF=['Royal Docks 3G','GGS pitch'],VSB=Object.keys(COL).filter(v=>!VSF.includes(v));let VS=VSB,sport='bd',DB=[],DF=[],venB=new Set(VSB),venF=new Set(VSF),fbUpd='',bdUpd='';
@@ -335,7 +340,7 @@ let BK=JSON.parse(localStorage.getItem('wfBooked')||'[]');
 const saveBK=()=>localStorage.setItem('wfBooked',JSON.stringify(BK));
 const bkOn=k=>BK.map((x,i)=>({...x,i})).filter(x=>x.d===k&&(x.sp||'bd')===sport).sort((x,y)=>x.a-y.a);
 const bkUnit=x=>(x.sp==='fb')?(x.n>=2?'full pitch':'half pitch'):x.n+' court'+(x.n>1?'s':'');
-function bkBlocks(k){const tot=(H1-H0)*60;return bkOn(k).map(x=>`<div class="blk2" style="top:${(x.a-H0*60)/tot*100}%;height:${(x.b-x.a)/tot*100}%;left:2px;right:2px;background:#1e8449;z-index:4">✅ Booked<small>${rng(x.a,x.b)} · ${bkUnit(x)} · ${esc(VNAME[x.v]||x.v)}</small></div>`).join('');}
+function bkBlocks(k){const tot=(H1-H0)*60;return bkOn(k).map(x=>`<div class="blk2" style="top:${(x.a-H0*60)/tot*100}%;height:${(x.b-x.a)/tot*100}%;left:2px;right:2px;background:#d7e36a;color:#14233a;border:3px solid #23405f;z-index:4">✅ Booked<small>${rng(x.a,x.b)} · ${bkUnit(x)} · ${esc(VNAME[x.v]||x.v)}</small></div>`).join('');}
 function bkForm(s,el){document.querySelectorAll('.bkform').forEach(f=>f.remove());
   const[a,b]=span(s),step=s[3].includes('(55 min)')?60:15,ts=[];for(let t=a;t<=b;t+=step)ts.push(t);
   const fb=sport==='fb',ns=fb?[[1,'Half pitch'],[2,'Full pitch']].filter(([n])=>n<=s[4]):[...Array(s[4])].map((_,i)=>[i+1,(i+1)+' court'+(i?'s':'')]);
@@ -349,7 +354,7 @@ function bkForm(s,el){document.querySelectorAll('.bkform').forEach(f=>f.remove()
     BK.push({d:s[0],v:s[2],a:A,b:B,n:N,sp:sport});saveBK();draw();openDay(openK);};}
 function bkRemove(i){const x=BK[i];if(!x)return;if(!confirm(`Remove booking: ${x.v} ${rng(x.a,x.b)}?`))return;BK.splice(i,1);saveBK();draw();if($('dayModal').style.display==='block')openDay(openK);}
 function gameBlocks(k){const tot=(H1-H0)*60;return gamesOn(k).map(g=>{const a=mins(g[1]),b=mins(g[2]);
-  return `<div class="blk2" style="top:${(a-H0*60)/tot*100}%;height:${(b-a)/tot*100}%;left:2px;right:2px;background:#1c2833;z-index:3">⭐ Our game<small>${rng(a,b)} · ${esc(g[3])}</small></div>`;}).join('');}
+  return `<div class="blk2" style="top:${(a-H0*60)/tot*100}%;height:${(b-a)/tot*100}%;left:2px;right:2px;background:#f2c94c;color:#14233a;border:3px solid #23405f;z-index:3">⭐ Our game<small>${rng(a,b)} · ${esc(g[3])}</small></div>`;}).join('');}
 function openDay(k){ openK=k;
   const sl=(byDay()[k]||[]).slice().sort((x,y)=>span(x)[0]-span(y)[0]), lanes=VS.filter(v=>venues.has(v));
   const d=new Date(k+'T12:00:00');
@@ -360,7 +365,7 @@ function openDay(k){ openK=k;
   g+=lanes.map(v=>`<div class="tcol" style="height:${H}px">${[...Array(H1-H0)].map((_,i)=>`<div class="hrl" style="top:${i*HP}px"></div>`).join('')}${blocks(sl.filter(s=>s[2]===v),[v],'blk2',(s,a,b)=>`${unit(s[4])} free<small>${rng(a,b)}</small>`)}</div>`).join('');
   $('dGrid').innerHTML=g+'</div>';
   const bl=bkOn(k).map(x=>`<div class="row booked"><b>✅ Booked ${rng(x.a,x.b)}</b><span>${esc(x.v)}</span><span>${bkUnit(x)}<button data-rm-bk="${x.i}">✕</button></span></div>`).join('');
-  const gl=bl+gamesOn(k).map(g=>`<div class="row" style="border-left-color:#1c2833;background:#1c2833;color:#fff"><b>⭐ ${rng(mins(g[1]),mins(g[2]))}</b><span>${esc(g[4])}</span><span>${esc(g[3])}</span></div>`).join('');
+  const gl=bl+gamesOn(k).map(g=>`<div class="row" style="border-left-color:#23405f;background:#f2c94c;color:#14233a"><b>⭐ ${rng(mins(g[1]),mins(g[2]))}</b><span>${esc(g[4])}</span><span>${esc(g[3])}</span></div>`).join('');
   $('dList').innerHTML=gl+(sl.length?sl.map(s=>{const[a,b]=span(s);return `<div class="row ${picks[keyOf(s)]?'picked':''}" data-k="${esc(keyOf(s))}" style="border-left-color:${COL[s[2]]};cursor:pointer"><b>${rng(a,b)}</b><span>${s[2]}</span><span><b class="cc">${unit(s[4])}</b> · ${s[5]}<button class="bkbtn" data-bk="${sl.indexOf(s)}">📌 Book</button></span></div>`;}).join(''):'<p class="muted">Nothing free for these filters.</p>');
   document.querySelectorAll('#dayModal [data-k]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePick(e.dataset.k);});
   document.querySelectorAll('#dayModal [data-bk]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();bkForm(sl[+b.dataset.bk],b.closest('.row'));});
@@ -384,7 +389,7 @@ function openDay(k){ openK=k;
  const out=()=>{const r=g();$('cOut').innerHTML=`Court cost: <b>£${r.cost.toFixed(2)}</b><br>Takings: <b>£${r.rev.toFixed(2)}</b><br>Profit: <b class="${r.pr>=0?'pos':'neg'}">£${r.pr.toFixed(2)}</b>${r.pl?` (£${(r.pr/r.pl).toFixed(2)}/player)`:''}<br>Break-even: <b>${r.be} players</b> · Full = ${r.cap} (8/court)`;};
  const setV=()=>{const v=V[+sel.value];if(v[2]){$('cC').value=v[2];$('cC').disabled=true;$('cR').value=(v[3]/v[2]).toFixed(2);$('cR').disabled=true;}else{$('cC').disabled=false;$('cR').disabled=false;if(v[1])$('cR').value=v[1];}$('cP').value=(+$('cC').value)*8;out();};
  const draw=()=>{if(!cmp.length){$('cmp').innerHTML='';return;}const mx=Math.max(...cmp.map(r=>Math.abs(r.pr)),1);
-   $('cmp').innerHTML='<table><tr><th>Option</th><th>Cost</th><th>Profit</th><th></th></tr>'+cmp.map((r,i)=>`<tr><td>${r.name}<br><span class="muted">${r.cts} ct · ${r.h}h · ${r.pl} pl × £${r.tk}</span></td><td>£${r.cost.toFixed(0)}</td><td><b>£${r.pr.toFixed(0)}</b><br><span class="bar" style="width:${Math.round(Math.abs(r.pr)/mx*90)}px;background:${r.pr>=0?'#1e8449':'#c0392b'}"></span></td><td><button class="cb" data-rm="${i}">✕</button></td></tr>`).join('')+'</table>';
+   $('cmp').innerHTML='<table><tr><th>Option</th><th>Cost</th><th>Profit</th><th></th></tr>'+cmp.map((r,i)=>`<tr><td>${r.name}<br><span class="muted">${r.cts} ct · ${r.h}h · ${r.pl} pl × £${r.tk}</span></td><td>£${r.cost.toFixed(0)}</td><td><b>£${r.pr.toFixed(0)}</b><br><span class="bar" style="width:${Math.round(Math.abs(r.pr)/mx*90)}px;background:${r.pr>=0?'#4f8a5b':'#c0392b'}"></span></td><td><button class="cb" data-rm="${i}">✕</button></td></tr>`).join('')+'</table>';
    document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{cmp.splice(+b.dataset.rm,1);localStorage.setItem('wfCmp',JSON.stringify(cmp));draw();});};
  sel.onchange=setV;$('cC').oninput=()=>{$('cP').value=(+$('cC').value)*8;out();};
  ['cR','cH','cP','cT','cK'].forEach(id=>$(id).oninput=out);$('cH').onchange=()=>{$('cT').value=+$('cH').value===1?10:14;out();};
@@ -406,7 +411,7 @@ function openDay(k){ openK=k;
    let s=`<svg viewBox="0 0 ${wv} ${H+40}" width="100%" style="max-height:340px"><line x1="0" x2="${wv}" y1="${sc2(0)}" y2="${sc2(0)}" stroke="#bbb"/>`;
    const bw=wv/items.length;items.forEach((it,i)=>{const x=i*bw+bw*.15,w=bw*(it.b!==undefined?.33:.7);
      const r=(val,col,xo)=>{const y1=sc2(Math.max(val,0)),y2=sc2(Math.min(val,0));s+=`<rect x="${x+xo}" y="${y1}" width="${w}" height="${Math.max(1,y2-y1)}" rx="3" fill="${col}"><title>${m(val)}</title></rect><text x="${x+xo+w/2}" y="${(val>=0?y1-4:y2+12)}" text-anchor="middle">${m(val)}</text>`;};
-     if(it.b!==undefined){r(it.b,'#95a5a6',0);r(it.a,it.a>=0?'#1e8449':'#c0392b',w+2);}else r(it.a,it.c||(it.a>=0?'#1e8449':'#c0392b'),0);
+     if(it.b!==undefined){r(it.b,'#95a5a6',0);r(it.a,it.a>=0?'#4f8a5b':'#c0392b',w+2);}else r(it.a,it.c||(it.a>=0?'#4f8a5b':'#c0392b'),0);
      s+=`<text x="${i*bw+bw/2}" y="${H+4}" text-anchor="middle">${it.l.slice(0,14)}</text>`+(it.l2?`<text x="${i*bw+bw/2}" y="${H+18}" text-anchor="middle">${it.l2}</text>`:'');});
    return s+'</svg>'+(opt.legend||'');};
  function calc(){const r=st();q('pFv').textContent=`${q('pF').value}% (${r.pl}/${r.cap})`;
@@ -415,7 +420,7 @@ function openDay(k){ openK=k;
    q('pK1').innerHTML=k.map(([a,b])=>`<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('');
    const G=+q('pG').value||1,pc=Math.max(0,Math.min(100,r.mo/G*100));q('pBar').style.width=pc+'%';q('pBarT').textContent=`${m(r.mo)} of ${m(G)} a month (${Math.round(pc)}%)`+(r.pr>0&&r.mo<G?` · need about ${Math.ceil(G/W/r.pr)} sessions like this a week`:'');
    const steps=[];for(let p=0;p<=r.cap;p+=Math.max(1,Math.round(r.cap/12)))steps.push(p);if(steps[steps.length-1]!==r.cap)steps.push(r.cap);
-   q('pCh1').innerHTML=bars(steps.map(p=>({a:p*r.tk+r.rk-r.cost,l:p+' pl',c:p===r.pl?'#1f4e79':undefined}))).replace('</svg>','</svg>')+`<small>Dark blue = your current fill. Break-even at ${r.be} players.</small>`;
+   q('pCh1').innerHTML=bars(steps.map(p=>({a:p*r.tk+r.rk-r.cost,l:p+' pl',c:p===r.pl?'#23405f':undefined}))).replace('</svg>','</svg>')+`<small>Dark blue = your current fill. Break-even at ${r.be} players.</small>`;
    const all=PV.map((v,i)=>({v,i})).filter(o=>o.v[1]||o.v[2]).map(o=>{const cts=o.v[2]||r.cts,pl=Math.round(cts*8*(+q('pF').value)/100),cost=costOf(o.v,cts,r.h,o.v[1])+r.x;return {a:pl*r.tk+r.rk-cost,b:cost,l:o.v[0].replace(/ \(.*?\)/,''),l2:(o.v[0].match(/\((.*?)\)/)||['',''])[1].slice(0,16)};});
    q('pCh2').innerHTML=bars(all)+`<small><span style="color:#95a5a6">■</span> cost &nbsp; <span class="pos">■</span> profit · ${r.cts} courts (whole halls use their own court count), ${r.h}h, ${q('pF').value}% full, £${r.tk}/player</small>`;
    drawSc();}
@@ -442,7 +447,7 @@ function openDay(k){ openK=k;
  document.getElementById('pt').addEventListener('input',hl);hl();})();
 
 let VN=JSON.parse(localStorage.getItem('wfVenues')||'null')||[{n:'LSBU',s:'Talking',w:'Sat 10am–12pm',p:15,c:'4',a:'Elephant & Castle',k:'',o:'Only Saturday morning available. Single court £15/hr INC VAT (confirmed 23/11). Whole sports hall (4 courts) £72.60/hr, so book 4 single courts (£60) instead.'},{n:'Salmon Youth Centre',s:'Enquiry sent',w:'Weekends (BBC plays Sat 4–6:45pm)',p:'',c:'',a:'Bermondsey (Jubilee), 43 Old Jamaica Rd SE16',k:'salmonyouthcentre.org/book-a-space',o:'Maansi emailed 23/11. Unverified: whole hall ~£65/hr, maybe 4 courts.'}];
-let vEd=-1,vFl='All';const SC={'Talking':'#2980b9','Enquiry sent':'#8e44ad','Available':'#16a085','Booked / regular':'#1e8449','Too expensive':'#c0392b','Not suitable':'#7f8c8d'};
+let vEd=-1,vFl='All';const SC={'Talking':'#2980b9','Enquiry sent':'#8e44ad','Available':'#16a085','Booked / regular':'#4f8a5b','Too expensive':'#c0392b','Not suitable':'#7f8c8d'};
 const vE=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const vKeys={n:'vN',s:'vS',w:'vW',p:'vP',c:'vC',a:'vA',k:'vK',o:'vO'};
 function vSaveAll(){localStorage.setItem('wfVenues',JSON.stringify(VN));}
