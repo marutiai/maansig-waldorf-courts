@@ -148,6 +148,7 @@ input,select,textarea,#vt input,#vt select,#vt textarea,#pt input[type=number],#
 .blk2 .cc{color:#14233a}.ok{color:#3d7a4a}.bkbtn{color:#14233a}
 .mc{background-clip:padding-box}.mc span,.mc b{color:#14233a}
 @media(max-width:700px){header h1{font-size:30px}}
+.live .lrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%}.live .lgrp{display:inline-flex;align-items:center;gap:6px;padding-right:10px;border-right:2px dashed #d5dbe0}.live select{font:inherit;font-size:15px;padding:5px 8px;border:2px solid #d5dbe0;border-radius:10px}#lcRes{width:100%;font-size:15px}#lcRes .r{padding:3px 0;border-bottom:1px solid #eee}.lcsel{outline:4px solid #e67e22!important;outline-offset:-4px;background:#fdebd0!important}#dLiveT{font-size:14px;font-weight:400;margin-right:8px}#dLiveT input{font:inherit;padding:3px 5px;border:2px solid #d5dbe0;border-radius:8px}
 .live{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:10px 12px;background:#fbf4e6;border:3px solid var(--navy);border-radius:14px}.live input{font:inherit;font-size:15px;padding:5px 8px;border:2px solid #d5dbe0;border-radius:10px}#lcMsg{font-size:15px}#dLive{margin-right:8px}
 </style></head><body>
 <header><h1 id="ttl">🏸 Waldorf Court Calendar</h1><p id="upd"></p><div class="tabs"><button id="tCal" class="on">📅 Calendar</button><button id="tPro">💷 Profit</button><button id="tVen">📍 Venues</button><button id="tFb">⚽ Football</button></div></header>
@@ -157,7 +158,14 @@ input,select,textarea,#vt input,#vt select,#vt textarea,#pt input[type=number],#
 <div class="chips"><span class="lbl" id="mincL">Min courts</span><span id="minc" class="chips" style="margin:0"></span></div>
 <div class="chips"><button class="chip on" id="ours">⭐ Our booked games</button><button class="chip on" id="fits">Weekday evenings / weekends only</button>
   <span class="lbl" style="margin-left:6px">View</span><button class="chip" data-view="month">Month</button><button class="chip" data-view="week">Week</button></div>
-<div id="live" class="live" style="display:none"><b>🔄 Live check</b> <button class="chip" id="lcView">This month</button> <span class="lbl">or</span> <input type="date" id="lcA"> to <input type="date" id="lcB"> <button class="chip" id="lcGo">Check now</button> <span id="lcMsg" class="muted"></span></div>
+<div id="live" class="live" style="display:none">
+<div class="lrow"><b>🔄 Live check</b>
+ <span class="lgrp"><select id="lcMon"></select><button class="chip" id="lcMonGo">Check month</button></span>
+ <span class="lgrp"><input type="date" id="lcA"> to <input type="date" id="lcB"><button class="chip" id="lcGo">Check dates</button></span>
+ <span class="lgrp"><button class="chip" id="lcPick">📅 Pick days</button><button class="chip" id="lcPickGo" style="display:none"></button></span></div>
+<div class="lrow"><span class="lbl">Only times</span> <input type="time" id="lcT1" step="900"> to <input type="time" id="lcT2" step="900"> <small class="muted">(optional: leave blank for all day)</small>
+ <button class="chip" id="lcStop" style="display:none;background:#c0392b;color:#fff;border-color:#c0392b">■ Stop check</button> <span id="lcMsg" class="muted"></span></div>
+<div id="lcRes"></div></div>
 <div class="bar"><button id="prev">‹</button><b id="label"></b><button id="next">›</button></div>
 <div class="legend" id="legend"></div>
 <div id="wrap"><div id="view"></div>
@@ -203,7 +211,7 @@ input,select,textarea,#vt input,#vt select,#vt textarea,#pt input[type=number],#
 <div class="card"><h3>🏟 Same session at every venue</h3><div id="pCh2"></div></div>
 <div class="card"><h3>📊 Saved scenarios</h3><div id="pCh3"></div><div id="pTab"></div></div>
 </div></div></section>
-<div id="dayModal"><div class="box"><h2><span id="dTitle"></span><button id="dLive" style="display:none">🔄 Check this day live</button><button id="dClose">Close ✕</button></h2><div id="dGrid"></div><div id="dList" class="list"></div></div></div>
+<div id="dayModal"><div class="box"><h2><span id="dTitle"></span><span id="dLiveT" style="display:none">from <input type="time" id="dT1" step="900"> to <input type="time" id="dT2" step="900"></span><button id="dLive" style="display:none">🔄 Check this day live</button><button id="dClose">Close ✕</button></h2><div id="dRes" style="font-size:15px;margin:4px 0"></div><div id="dGrid"></div><div id="dList" class="list"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -225,29 +233,44 @@ const hlab=h=>{const x=t12(h*60);return x.t+x.ap;};
 function loadData(){return fetch('courts.json?'+Date.now()).then(r=>r.json()).then(j=>{DB=j.slots.concat(j.manual||[]);DF=j.football||[];bdUpd=j.updated;fbUpd=j.footballUpdated||j.updated;G=j.games||[];setSport(sport);});}
 loadData();
 // Live check: only on the tailnet copy, where the server has /api/*
-let LIVE=false,lcTimer=null;
-fetch('api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok){LIVE=true;$('live').style.display='';$('dLive').style.display='';lcPoll(true);}}).catch(()=>{});
-function lcRange(){if(view==='month'){const a=new Date(cur.getFullYear(),cur.getMonth(),1),b=new Date(cur.getFullYear(),cur.getMonth()+1,0);return[iso(a),iso(b)];}return[iso(cur),iso(new Date(cur.getTime()+6*864e5))];}
-function lcLabel(){if(!LIVE||!cur)return;$('lcView').textContent=view==='month'?'Check '+cur.toLocaleDateString('en-GB',{month:'long'}):'Check this week';const[a,b]=lcRange();if(!lcEd){$('lcA').value=a;$('lcB').value=b;}}
-let lcEd=false;['lcA','lcB'].forEach(i=>$(i).onchange=()=>lcEd=true);
-const dShort=x=>new Date(x+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-function lcStart(a,b){if(!a||!b){$('lcMsg').textContent='Pick both dates';return;}
-  $('lcMsg').textContent='Starting…';
-  fetch('api/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({from:a,to:b})}).then(r=>r.json().then(j=>[r.status,j])).then(([st,j])=>{
+let LIVE=false,lcTimer=null,lcPickMode=false,LCSEL=new Set(),lcEd=false;
+fetch('api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok){LIVE=true;$('live').style.display='';$('dLive').style.display='';$('dLiveT').style.display='';lcInit();lcPoll(true);}}).catch(()=>{});
+const dShort=x=>new Date(x+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+function lcInit(){const t=new Date();$('lcMon').innerHTML=[0,1,2,3].map(i=>{const d=new Date(t.getFullYear(),t.getMonth()+i,1);return `<option value="${iso(d)}">${d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</option>`;}).join('');
+  ['lcA','lcB'].forEach(i=>$(i).onchange=()=>lcEd=true);lcLabel();}
+function lcLabel(){if(!LIVE||!cur)return;
+  if(!lcEd){const a=view==='month'?new Date(cur.getFullYear(),cur.getMonth(),1):cur,b=view==='month'?new Date(cur.getFullYear(),cur.getMonth()+1,0):new Date(cur.getTime()+6*864e5);$('lcA').value=iso(a);$('lcB').value=iso(b);}
+  document.querySelectorAll('.cell[data-d],.th[data-d]').forEach(e=>e.classList.toggle('lcsel',LCSEL.has(e.dataset.d)));
+  $('lcPick').textContent=lcPickMode?'✕ Cancel picking':'📅 Pick days';$('lcPick').className='chip'+(lcPickMode?' on':'');
+  $('lcPickGo').style.display=lcPickMode?'':'none';$('lcPickGo').textContent=LCSEL.size?`Check ${LCSEL.size} day${LCSEL.size>1?'s':''}`:'Tap days on the calendar';$('lcPickGo').disabled=!LCSEL.size;}
+function lcToggle(k){LCSEL.has(k)?LCSEL.delete(k):LCSEL.add(k);lcLabel();}
+function lcWin(a,b){const x=$(a).value,y=$(b).value;if(!x&&!y)return null;return{from:x||'00:00',to:y||'23:59'};}
+function lcStart(body){$('lcMsg').textContent='Starting…';$('lcRes').innerHTML='';
+  fetch('api/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json().then(j=>[r.status,j])).then(([st,j])=>{
     if(st>=400&&st!==409){$('lcMsg').textContent='⚠️ '+(j.error||'Could not start');return;}
     if(st===409)$('lcMsg').textContent='Another check is already running…';lcPoll();}).catch(()=>{$('lcMsg').textContent='⚠️ Server not reachable';});}
-function lcBusy(on){['lcGo','lcView','dLive'].forEach(i=>$(i).disabled=on);}
+function lcBusy(on,canStop){['lcGo','lcMonGo','lcPickGo','dLive'].forEach(i=>$(i).disabled=on||(i==='lcPickGo'&&!LCSEL.size));$('lcStop').style.display=on&&canStop?'':'none';$('dLive').textContent=on?'⏳ Checking live…':'🔄 Check this day live';}
+function lcResults(j){const w=j.window,days=j.days||[];if(!w&&days.length>7)return'';const A=w?mins(w.from):0,B=w?mins(w.to):24*60;
+  const lines=days.map(d=>{const sl=D.filter(s=>s[0]===d&&venues.has(s[2])).map(s=>[s,...span(s)]).filter(([s,a,b])=>a<B&&b>A).sort((x,y)=>x[1]-y[1]);
+    return `<div class="r"><b>${dShort(d)}</b>${w?` (${rng(A,B)})`:''}: ${sl.length?sl.map(([s,a,b])=>`<span style="color:${COL[s[2]]};font-weight:700">${VNAME[s[2]]||s[2]}</span> ${rng(Math.max(a,A),Math.min(b,B))} <b class="cc">${unitS(s[4])}</b>`).join(' · '):'<span class="muted">nothing free</span>'}</div>`;});
+  return lines.join('');}
 function lcPoll(first){clearTimeout(lcTimer);fetch('api/status',{cache:'no-store'}).then(r=>r.json()).then(j=>{
-  if(j.state==='running'||j.state==='syncing'){lcBusy(true);const sec=Math.round(Date.now()/1000-j.started);$('lcMsg').textContent=`⏳ ${j.step||'Checking'} ${dShort(j.from)}–${dShort(j.to)}… ${sec}s (bigger ranges take a few minutes)`;lcTimer=setTimeout(lcPoll,4000);return;}
+  if(j.state==='running'||j.state==='syncing'){lcBusy(true,j.state==='running'&&j.cancellable!==false&&!j.cancel);const sec=Math.round(Date.now()/1000-j.started);
+    const what=(j.days&&j.days.length>1&&j.days.length!==(new Date(j.to)-new Date(j.from))/864e5+1)?j.days.length+' days':(j.from===j.to?dShort(j.from):dShort(j.from)+'–'+dShort(j.to));
+    $('lcMsg').textContent=`⏳ ${j.step||'Checking'} ${what}… ${sec}s`;lcTimer=setTimeout(lcPoll,3000);return;}
   lcBusy(false);if(first)return;
+  if(j.state==='cancelled'){$('lcMsg').textContent='■ Check stopped. Nothing was changed.';return;}
   if(j.state==='error'){$('lcMsg').textContent='⚠️ Check failed: '+j.error;return;}
   if(j.state==='done'){const r=j.result||{};const n=(r.new||[]).length,g=(r.gone||[]).length;
-    $('lcMsg').textContent=`✅ Checked ${dShort(j.from)}–${dShort(j.to)} at ${new Date(j.finished*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}: ${n||g?n+' new, '+g+' gone':'no changes'}`;
-    loadData().then(()=>{if($('dayModal').style.display==='block')openDay(openK);});}
+    $('lcMsg').textContent=`✅ Checked at ${new Date(j.finished*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}: ${n||g?n+' new, '+g+' gone':'no changes'}`;
+    loadData().then(()=>{$('lcRes').innerHTML=lcResults(j);$('dRes').innerHTML=(j.days||[]).includes(openK)?'✅ Checked live just now'+(j.window?'':'')+lcResults(Object.assign({},j,{days:[openK]})):'';if($('dayModal').style.display==='block')openDay(openK);});}
 }).catch(()=>{lcTimer=setTimeout(lcPoll,8000);});}
-$('lcGo').onclick=()=>lcStart($('lcA').value,$('lcB').value);
-$('lcView').onclick=()=>{const[a,b]=lcRange();$('lcA').value=a;$('lcB').value=b;lcStart(a,b);};
-$('dLive').onclick=()=>{$('lcA').value=$('lcB').value=openK;lcStart(openK,openK);$('dLive').textContent='⏳ Checking… (see the Live check bar)';setTimeout(()=>$('dLive').textContent='🔄 Check this day live',8000);};
+$('lcGo').onclick=()=>{const a=$('lcA').value,b=$('lcB').value;if(!a||!b){$('lcMsg').textContent='Pick both dates';return;}lcStart({from:a,to:b,window:lcWin('lcT1','lcT2')});};
+$('lcMonGo').onclick=()=>{const a=new Date($('lcMon').value+'T12:00:00'),b=new Date(a.getFullYear(),a.getMonth()+1,0);lcStart({from:iso(a),to:iso(b),window:lcWin('lcT1','lcT2')});};
+$('lcPick').onclick=()=>{lcPickMode=!lcPickMode;if(!lcPickMode)LCSEL.clear();else $('lcMsg').textContent='Tap the days you want on the calendar, then press Check.';lcLabel();};
+$('lcPickGo').onclick=()=>{if(!LCSEL.size)return;lcStart({days:[...LCSEL].sort(),window:lcWin('lcT1','lcT2')});lcPickMode=false;LCSEL.clear();lcLabel();};
+$('lcStop').onclick=()=>{fetch('api/cancel',{method:'POST'}).then(r=>r.json()).then(j=>{$('lcMsg').textContent=j.error?'⚠️ '+j.error:'Stopping…';lcPoll();});};
+$('dLive').onclick=()=>{$('dRes').innerHTML='';lcStart({days:[openK],window:lcWin('dT1','dT2')});};
 function setSport(sp){if(sport==='fb')durF=dur;else durB=dur;sport=sp;const fb=sp==='fb';dur=fb?durF:durB;D=fb?DF:DB;VS=fb?VSF:VSB;venues=fb?venF:venB;minC=fb?1:2;
   $('ttl').textContent=fb?'⚽ Waldorf Pitch Calendar':'🏸 Waldorf Court Calendar';$('upd').textContent='Updated '+(fb?fbUpd:bdUpd);
   $('mincL').textContent=fb?'Pitch':'Min courts';$('fits').textContent=fb?'Weekdays 7–9pm / weekends only':'Weekday evenings / weekends only';
@@ -359,7 +382,7 @@ function draw(){
     g+=days.map(d=>{const k=iso(d);return `<div class="tcol" style="height:${H}px;${k<today?'opacity:.4':''}" data-d="${k}">${[...Array(H1-H0)].map((_,i)=>`<div class="hrl" style="top:${i*HP}px"></div>`).join('')}${blocks(by[k]||[],lanes,'blk2',(s,a,b)=>`<span class="cc">${unitS(s[4])}</span><small>${rng(a,b)}</small><span class="vn2">${VNAME[s[2]]||s[2]}</span>`)}${gameBlocks(k)}${bkBlocks(k)}</div>`;}).join('');
     $('view').innerHTML=g+'</div>';
   }
-  document.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>openDay(e.dataset.d));
+  document.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>lcPickMode?lcToggle(e.dataset.d):openDay(e.dataset.d));
   document.querySelectorAll('#view [data-k]').forEach(e=>e.onclick=ev=>{ev.stopPropagation();togglePick(e.dataset.k);});
   renderPlan();
 }
@@ -383,7 +406,7 @@ function bkForm(s,el){document.querySelectorAll('.bkform').forEach(f=>f.remove()
 function bkRemove(i){const x=BK[i];if(!x)return;if(!confirm(`Remove booking: ${x.v} ${rng(x.a,x.b)}?`))return;BK.splice(i,1);saveBK();draw();if($('dayModal').style.display==='block')openDay(openK);}
 function gameBlocks(k){const tot=(H1-H0)*60;return gamesOn(k).map(g=>{const a=mins(g[1]),b=mins(g[2]);
   return `<div class="blk2" style="top:${(a-H0*60)/tot*100}%;height:${(b-a)/tot*100}%;left:2px;right:2px;background:#f2c94c;color:#14233a;border:3px solid #23405f;z-index:3">⭐ Our game<small>${rng(a,b)} · ${esc(g[3])}</small></div>`;}).join('');}
-function openDay(k){ openK=k;
+function openDay(k){ if(k!==openK&&window.dRes)$('dRes').innerHTML=''; openK=k;
   const sl=(byDay()[k]||[]).slice().sort((x,y)=>span(x)[0]-span(y)[0]), lanes=VS.filter(v=>venues.has(v));
   const d=new Date(k+'T12:00:00');
   $('dTitle').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
