@@ -148,6 +148,7 @@ input,select,textarea,#vt input,#vt select,#vt textarea,#pt input[type=number],#
 .blk2 .cc{color:#14233a}.ok{color:#3d7a4a}.bkbtn{color:#14233a}
 .mc{background-clip:padding-box}.mc span,.mc b{color:#14233a}
 @media(max-width:700px){header h1{font-size:30px}}
+.live{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:10px 12px;background:#fbf4e6;border:3px solid var(--navy);border-radius:14px}.live input{font:inherit;font-size:15px;padding:5px 8px;border:2px solid #d5dbe0;border-radius:10px}#lcMsg{font-size:15px}#dLive{margin-right:8px}
 </style></head><body>
 <header><h1 id="ttl">🏸 Waldorf Court Calendar</h1><p id="upd"></p><div class="tabs"><button id="tCal" class="on">📅 Calendar</button><button id="tPro">💷 Profit</button><button id="tVen">📍 Venues</button><button id="tFb">⚽ Football</button></div></header>
 <main>
@@ -156,6 +157,7 @@ input,select,textarea,#vt input,#vt select,#vt textarea,#pt input[type=number],#
 <div class="chips"><span class="lbl" id="mincL">Min courts</span><span id="minc" class="chips" style="margin:0"></span></div>
 <div class="chips"><button class="chip on" id="ours">⭐ Our booked games</button><button class="chip on" id="fits">Weekday evenings / weekends only</button>
   <span class="lbl" style="margin-left:6px">View</span><button class="chip" data-view="month">Month</button><button class="chip" data-view="week">Week</button></div>
+<div id="live" class="live" style="display:none"><b>🔄 Live check</b> <button class="chip" id="lcView">This month</button> <span class="lbl">or</span> <input type="date" id="lcA"> to <input type="date" id="lcB"> <button class="chip" id="lcGo">Check now</button> <span id="lcMsg" class="muted"></span></div>
 <div class="bar"><button id="prev">‹</button><b id="label"></b><button id="next">›</button></div>
 <div class="legend" id="legend"></div>
 <div id="wrap"><div id="view"></div>
@@ -201,7 +203,7 @@ input,select,textarea,#vt input,#vt select,#vt textarea,#pt input[type=number],#
 <div class="card"><h3>🏟 Same session at every venue</h3><div id="pCh2"></div></div>
 <div class="card"><h3>📊 Saved scenarios</h3><div id="pCh3"></div><div id="pTab"></div></div>
 </div></div></section>
-<div id="dayModal"><div class="box"><h2><span id="dTitle"></span><button id="dClose">Close ✕</button></h2><div id="dGrid"></div><div id="dList" class="list"></div></div></div>
+<div id="dayModal"><div class="box"><h2><span id="dTitle"></span><button id="dLive" style="display:none">🔄 Check this day live</button><button id="dClose">Close ✕</button></h2><div id="dGrid"></div><div id="dList" class="list"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -220,7 +222,32 @@ const t12=m=>{let h=Math.floor(m/60),mm=m%60,ap=h>=12?'pm':'am';h=h%12||12;retur
 const fmt=m=>{const x=t12(m);return x.t+x.ap;};
 const rng=(a,b)=>{const x=t12(a),y=t12(b);return (x.ap===y.ap?x.t:x.t+x.ap)+'–'+y.t+y.ap;};
 const hlab=h=>{const x=t12(h*60);return x.t+x.ap;};
-fetch('courts.json?'+Date.now()).then(r=>r.json()).then(j=>{DB=j.slots.concat(j.manual||[]);DF=j.football||[];bdUpd=j.updated;fbUpd=j.footballUpdated||j.updated;G=j.games||[];setSport(sport);});
+function loadData(){return fetch('courts.json?'+Date.now()).then(r=>r.json()).then(j=>{DB=j.slots.concat(j.manual||[]);DF=j.football||[];bdUpd=j.updated;fbUpd=j.footballUpdated||j.updated;G=j.games||[];setSport(sport);});}
+loadData();
+// Live check: only on the tailnet copy, where the server has /api/*
+let LIVE=false,lcTimer=null;
+fetch('api/ping',{cache:'no-store'}).then(r=>r.ok&&r.json()).then(j=>{if(j&&j.ok){LIVE=true;$('live').style.display='';$('dLive').style.display='';lcPoll(true);}}).catch(()=>{});
+function lcRange(){if(view==='month'){const a=new Date(cur.getFullYear(),cur.getMonth(),1),b=new Date(cur.getFullYear(),cur.getMonth()+1,0);return[iso(a),iso(b)];}return[iso(cur),iso(new Date(cur.getTime()+6*864e5))];}
+function lcLabel(){if(!LIVE||!cur)return;$('lcView').textContent=view==='month'?'Check '+cur.toLocaleDateString('en-GB',{month:'long'}):'Check this week';const[a,b]=lcRange();if(!lcEd){$('lcA').value=a;$('lcB').value=b;}}
+let lcEd=false;['lcA','lcB'].forEach(i=>$(i).onchange=()=>lcEd=true);
+const dShort=x=>new Date(x+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+function lcStart(a,b){if(!a||!b){$('lcMsg').textContent='Pick both dates';return;}
+  $('lcMsg').textContent='Starting…';
+  fetch('api/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({from:a,to:b})}).then(r=>r.json().then(j=>[r.status,j])).then(([st,j])=>{
+    if(st>=400&&st!==409){$('lcMsg').textContent='⚠️ '+(j.error||'Could not start');return;}
+    if(st===409)$('lcMsg').textContent='Another check is already running…';lcPoll();}).catch(()=>{$('lcMsg').textContent='⚠️ Server not reachable';});}
+function lcBusy(on){['lcGo','lcView','dLive'].forEach(i=>$(i).disabled=on);}
+function lcPoll(first){clearTimeout(lcTimer);fetch('api/status',{cache:'no-store'}).then(r=>r.json()).then(j=>{
+  if(j.state==='running'||j.state==='syncing'){lcBusy(true);const sec=Math.round(Date.now()/1000-j.started);$('lcMsg').textContent=`⏳ ${j.step||'Checking'} ${dShort(j.from)}–${dShort(j.to)}… ${sec}s (bigger ranges take a few minutes)`;lcTimer=setTimeout(lcPoll,4000);return;}
+  lcBusy(false);if(first)return;
+  if(j.state==='error'){$('lcMsg').textContent='⚠️ Check failed: '+j.error;return;}
+  if(j.state==='done'){const r=j.result||{};const n=(r.new||[]).length,g=(r.gone||[]).length;
+    $('lcMsg').textContent=`✅ Checked ${dShort(j.from)}–${dShort(j.to)} at ${new Date(j.finished*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}: ${n||g?n+' new, '+g+' gone':'no changes'}`;
+    loadData().then(()=>{if($('dayModal').style.display==='block')openDay(openK);});}
+}).catch(()=>{lcTimer=setTimeout(lcPoll,8000);});}
+$('lcGo').onclick=()=>lcStart($('lcA').value,$('lcB').value);
+$('lcView').onclick=()=>{const[a,b]=lcRange();$('lcA').value=a;$('lcB').value=b;lcStart(a,b);};
+$('dLive').onclick=()=>{$('lcA').value=$('lcB').value=openK;lcStart(openK,openK);$('dLive').textContent='⏳ Checking… (see the Live check bar)';setTimeout(()=>$('dLive').textContent='🔄 Check this day live',8000);};
 function setSport(sp){if(sport==='fb')durF=dur;else durB=dur;sport=sp;const fb=sp==='fb';dur=fb?durF:durB;D=fb?DF:DB;VS=fb?VSF:VSB;venues=fb?venF:venB;minC=fb?1:2;
   $('ttl').textContent=fb?'⚽ Waldorf Pitch Calendar':'🏸 Waldorf Court Calendar';$('upd').textContent='Updated '+(fb?fbUpd:bdUpd);
   $('mincL').textContent=fb?'Pitch':'Min courts';$('fits').textContent=fb?'Weekdays 7–9pm / weekends only':'Weekday evenings / weekends only';
@@ -307,6 +334,7 @@ function renderPlan(){
 }
 let openK=null;
 function draw(){
+  setTimeout(lcLabel,0);
   const t=new Date(); if(!cur){const nm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1).getDate()===1?1:0;cur=view==='month'?new Date(t.getFullYear(),t.getMonth()+nm,1):new Date(t.getFullYear(),t.getMonth(),t.getDate()-((t.getDay()+6)%7));}
   if(view==='month'&&cur.getDate()!==1) cur=new Date(cur.getFullYear(),cur.getMonth(),1);
   if(view==='week'&&cur.getDate()===1&&(cur.getDay()+6)%7) cur=new Date(cur.getTime()-((cur.getDay()+6)%7)*864e5);
