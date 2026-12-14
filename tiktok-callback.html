@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Waldorf - TikTok connected</title>
+<style>body{font-family:Georgia,serif;max-width:640px;margin:40px auto;padding:0 20px;color:#14254a;line-height:1.6}code{display:block;word-break:break-all;background:#eef1f6;padding:12px;border-radius:6px}</style></head><body>
+<h1>TikTok connection</h1><div id="out">Loading...</div>
+<script>
+var p=new URLSearchParams(location.search),o=document.getElementById('out');
+if(p.get('code')){o.innerHTML='<p>Permission granted. Copy this code and send it privately to the Admin (not in a group). It expires in a few minutes.</p><code id="c"></code>';document.getElementById('c').textContent=p.get('code');}
+else if(p.get('error')){o.textContent='TikTok returned an error: '+p.get('error')+' '+(p.get('error_description')||'');}
+else{o.textContent='This page is used to connect the Waldorf TikTok app. Nothing to do here.';}
+</script></body></html>
