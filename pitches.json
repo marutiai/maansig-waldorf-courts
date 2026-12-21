@@ -702,22 +702,6 @@
    "free": null
   },
   {
-   "k": "wc_indoor",
-   "name": "Whitechapel Indoor Pitch",
-   "area": "East",
-   "station": "Shadwell",
-   "format": "5-a-side indoor",
-   "size": "",
-   "price": "On calendar",
-   "from": null,
-   "link": "https://playfinder.com/london/venue/whitechapel-indoor-pitch/football-5-a-side-40083",
-   "note": "Indoor, weather-proof",
-   "better": 0,
-   "mins": 26,
-   "route": "walk 8 min > DLR to Shadwell > walk 9 min",
-   "free": null
-  },
-  {
    "k": "johnscurr",
    "name": "John Scurr Primary School",
    "area": "East",
