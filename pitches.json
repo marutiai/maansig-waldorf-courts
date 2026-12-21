@@ -1,0 +1,1350 @@
+{
+ "checked": "2026-12-21 05:11",
+ "origin": "Canary Wharf (Marsh Wall)",
+ "travelAt": "Wed 6 Jan, leaving 18:00 (TfL)",
+ "pitches": [
+  {
+   "k": "calthorpe",
+   "name": "Calthorpe Community Garden",
+   "area": "Kings Cross",
+   "station": "King's Cross",
+   "format": "5-a-side 3G",
+   "size": "",
+   "price": "£40 before 17:30, £65 17:30-21:30",
+   "from": 40,
+   "link": "https://playfinder.com/london/venue/calthorpe-project-sports-facilities/football-5-a-side-32180",
+   "note": "Phone/email booking",
+   "better": 0,
+   "mins": 41,
+   "route": "walk 12 min > Elizabeth line to Farringdon > Bus 63 to Gwynne Place > walk 6 min",
+   "free": null
+  },
+  {
+   "k": "threecorners",
+   "name": "Three Corners Adventure Playground",
+   "area": "Kings Cross",
+   "station": "Angel / Farringdon",
+   "format": "5-a-side 3G",
+   "size": "",
+   "price": "£30-60",
+   "from": 30,
+   "link": "https://playfinder.com/london/venue/three-corners-adventure-playground/football-5-a-side-34933",
+   "note": "Bookable online on Playfinder",
+   "better": 0,
+   "mins": 37,
+   "route": "walk 12 min > Elizabeth line to Farringdon > walk 16 min",
+   "free": null
+  },
+  {
+   "k": "warren",
+   "name": "Warren Sports Pitch",
+   "area": "Kings Cross",
+   "station": "Warren Street",
+   "format": "5-a-side 3G",
+   "size": "",
+   "price": "£45-85",
+   "from": 45,
+   "link": "https://playfinder.com/london/venue/warren-sports-pitch/football-5-a-side-34522",
+   "note": "",
+   "better": 0,
+   "mins": 38,
+   "route": "walk 12 min > Elizabeth line to Tottenham Court Road > Northern to Warren Street > walk 9 min",
+   "free": null
+  },
+  {
+   "k": "somers",
+   "name": "Somers Town Sports Centre",
+   "area": "Kings Cross",
+   "station": "Euston / Mornington Cr",
+   "format": "5-a-side 3G, 7-a-side (wknd), hard MUGA",
+   "size": "5s 37x21.5m, 7s 43x37m, MUGA 37x19m",
+   "price": "5s £90 (£80 member), 7s £117.50, MUGA £40",
+   "from": 40,
+   "link": "https://schoolhire.co.uk/london-camden/somers-town-community-sports-centre/football-pitch/31051",
+   "note": "Free slots = 3G pitches",
+   "better": 0,
+   "mins": 47,
+   "route": "walk 12 min > Elizabeth line to Farringdon > Thameslink to London St Pancras International > walk 19 min",
+   "free": [
+    [
+     "2026-12-21",
+     "18:00-21:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2026-12-22",
+     "18:00-19:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2026-12-23",
+     "18:00-19:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2026-12-28",
+     "13:00-21:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-02",
+     "09:00-21:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-03",
+     "10:00-19:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-04",
+     "17:00-18:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-05",
+     "16:00-18:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-08",
+     "17:00-19:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-09",
+     "09:00-21:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-10",
+     "10:00-13:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-10",
+     "14:00-19:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-15",
+     "17:00-19:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-16",
+     "09:00-21:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-17",
+     "10:00-21:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-22",
+     "17:00-19:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-23",
+     "09:00-21:00",
+     "Outdoor Astroturf Pitches"
+    ],
+    [
+     "2027-01-24",
+     "10:00-21:00",
+     "Outdoor Astroturf Pitches"
+    ]
+   ]
+  },
+  {
+   "k": "corams",
+   "name": "Coram's Fields",
+   "area": "Kings Cross",
+   "station": "Russell Square",
+   "format": "8-a-side 3G",
+   "size": "",
+   "price": "£145 eve/wknd, £125 lunch (50% off ages 20-25)",
+   "from": 125,
+   "link": "https://playfinder.com/london/venue/coram-s-fields/football-8-a-side-32191",
+   "note": "Closes 20:00 weekdays, 16:00 weekends",
+   "better": 0,
+   "mins": 45,
+   "route": "walk 12 min > Elizabeth line to Farringdon > Bus 63 to Calthorpe Street > walk 11 min",
+   "free": null
+  },
+  {
+   "k": "highbury",
+   "name": "City of London Academy Highbury Grove",
+   "area": "Islington",
+   "station": "Highbury & Islington / Canonbury",
+   "format": "Full all-weather pitch",
+   "size": "",
+   "price": "£72.45 off-peak, £82.45 peak",
+   "from": 72.45,
+   "link": "https://schoolhire.co.uk/london-islington/highburygrove/football-pitch/23139",
+   "note": "SchoolHire",
+   "better": 0,
+   "mins": 42,
+   "route": "walk 12 min > Elizabeth line to Whitechapel > Windrush to Canonbury > walk 11 min",
+   "free": [
+    [
+     "2027-01-04",
+     "17:00-21:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-05",
+     "17:00-21:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-06",
+     "17:00-21:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-07",
+     "17:00-17:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-07",
+     "19:00-21:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-08",
+     "16:30-20:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-09",
+     "08:30-17:15",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-10",
+     "08:45-13:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-11",
+     "17:00-18:15",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-12",
+     "17:00-19:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-13",
+     "17:00-19:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-14",
+     "17:00-17:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-14",
+     "19:00-21:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-15",
+     "16:30-20:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-16",
+     "08:30-17:15",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-17",
+     "08:45-13:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-18",
+     "17:00-18:15",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-19",
+     "17:00-19:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-20",
+     "17:00-19:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-21",
+     "17:00-17:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-21",
+     "19:00-21:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-22",
+     "16:30-20:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-23",
+     "08:30-17:15",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-24",
+     "08:45-13:00",
+     "All Weather Pitch"
+    ]
+   ]
+  },
+  {
+   "k": "skinners",
+   "name": "Skinners Academy",
+   "area": "Hackney",
+   "station": "Manor House",
+   "format": "3G full or half",
+   "size": "",
+   "price": "Half £60/£65 wknd, full £100/£110",
+   "from": 60,
+   "link": "https://schoolhire.co.uk/london-hackney/skinners/football-pitch/3325",
+   "note": "SchoolHire",
+   "better": 0,
+   "mins": 54,
+   "route": "walk 12 min > Elizabeth line to Liverpool Street > walk 7 min > Great Northern to Highbury & Islington > Victoria to Finsbury Park > Piccadilly to Manor House > walk 11 min",
+   "free": [
+    [
+     "2027-01-05",
+     "20:30-21:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-06",
+     "21:00-21:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-08",
+     "20:00-20:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-10",
+     "12:00-14:00",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-11",
+     "21:00-21:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-12",
+     "20:30-21:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-13",
+     "21:00-21:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-15",
+     "20:00-20:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-17",
+     "12:00-14:00",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-18",
+     "21:00-21:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-19",
+     "20:30-21:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-20",
+     "21:00-21:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-22",
+     "20:00-20:30",
+     "3G Football Pitch"
+    ],
+    [
+     "2027-01-24",
+     "12:00-14:00",
+     "3G Football Pitch"
+    ]
+   ]
+  },
+  {
+   "k": "marketroad",
+   "name": "Market Road Pitches",
+   "area": "Islington",
+   "station": "Caledonian Road",
+   "format": "5-a-side, 11-a-side",
+   "size": "",
+   "price": "5s £70-76, 11s £54-95",
+   "from": 54,
+   "link": "https://playfinder.com/london/venue/market-road-atp-s/football-11-a-side-34284",
+   "note": "Run by Better",
+   "better": 1,
+   "mins": 49,
+   "route": "walk 12 min > Elizabeth line to Liverpool Street > walk 5 min > Northern to King's Cross St. Pancras > Piccadilly to Caledonian Road > walk 11 min",
+   "free": null
+  },
+  {
+   "k": "blue",
+   "name": "Blue Hut Youth Centre",
+   "area": "Islington",
+   "station": "Old Street",
+   "format": "5-a-side",
+   "size": "",
+   "price": "On calendar",
+   "from": null,
+   "link": "https://playfinder.com/london/venue/bluehut-youth-centre/football-5-a-side-36875",
+   "note": "",
+   "better": 0,
+   "mins": 36,
+   "route": "walk 12 min > Elizabeth line to Liverpool Street > walk 7 min > Bus 141 to Moorfields Eye Hospital > walk 3 min",
+   "free": null
+  },
+  {
+   "k": "camdenrhino",
+   "name": "Camden Rhino Turf / Castlehaven",
+   "area": "Camden",
+   "station": "Camden Town / Camden Road",
+   "format": "5-a-side, 9-a-side 3G",
+   "size": "",
+   "price": "5s £75-84, 9s £151-155",
+   "from": 75,
+   "link": "https://playfinder.com/london/venue/camden-rhino-turf/football-5-a-side-33858",
+   "note": "",
+   "better": 0,
+   "mins": 47,
+   "route": "walk 12 min > Elizabeth line to Tottenham Court Road > Northern to Mornington Crescent > Bus 27 to Hartland Road / Camden Market > walk 3 min",
+   "free": null
+  },
+  {
+   "k": "haverstock",
+   "name": "Haverstock School",
+   "area": "Camden",
+   "station": "Chalk Farm",
+   "format": "5 and 7-a-side 3G",
+   "size": "",
+   "price": "£63-92",
+   "from": 63,
+   "link": "https://playfinder.com/london/venue/haverstock-school/football-5-a-side-32231",
+   "note": "",
+   "better": 0,
+   "mins": 45,
+   "route": "walk 12 min > Elizabeth line to Tottenham Court Road > Northern to Chalk Farm > walk 8 min",
+   "free": null
+  },
+  {
+   "k": "kingsolomon",
+   "name": "Ark King Solomon Academy",
+   "area": "Marylebone",
+   "station": "Edgware Road / Marylebone",
+   "format": "5v5 3G",
+   "size": "",
+   "price": "£82.50 (enni), from £108.51 (Schools Plus)",
+   "from": 82.5,
+   "link": "https://enni.space",
+   "note": "",
+   "better": 0,
+   "mins": 39,
+   "route": "walk 9 min > Jubilee to Baker Street > Bakerloo to Edgware Road (Bakerloo) > walk 8 min",
+   "free": null
+  },
+  {
+   "k": "cityschool",
+   "name": "City of London School",
+   "area": "City",
+   "station": "Blackfriars",
+   "format": "Full 4G pitch",
+   "size": "",
+   "price": "£165 weekday, £200 weekend",
+   "from": 165,
+   "link": "https://schoolhire.co.uk/london-city-of-london/cityoflondonmain/football-pitch/26084",
+   "note": "Min 2h, block preferred, needs insurance",
+   "better": 0,
+   "mins": 34,
+   "route": "walk 9 min > Jubilee to London Bridge > walk 7 min > Boat RB6 to Blackfriars Pier > walk 5 min",
+   "free": [
+    [
+     "2026-12-21",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-22",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-23",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-24",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-25",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-26",
+     "08:00-22:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-27",
+     "08:00-18:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-28",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-29",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-30",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2026-12-31",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-01",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-02",
+     "08:00-22:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-03",
+     "08:00-18:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-04",
+     "18:00-18:15",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-04",
+     "21:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-06",
+     "18:00-18:15",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-06",
+     "20:30-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-07",
+     "20:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-08",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-09",
+     "08:00-22:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-10",
+     "08:00-18:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-11",
+     "18:00-18:15",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-11",
+     "21:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-13",
+     "18:00-18:15",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-13",
+     "20:30-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-14",
+     "20:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-15",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-16",
+     "08:00-22:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-17",
+     "08:00-18:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-18",
+     "18:00-18:15",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-18",
+     "21:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-20",
+     "18:00-18:15",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-20",
+     "20:30-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-21",
+     "20:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-22",
+     "18:00-21:30",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-23",
+     "08:00-22:00",
+     "4G Football Pitch"
+    ],
+    [
+     "2027-01-24",
+     "08:00-18:00",
+     "4G Football Pitch"
+    ]
+   ]
+  },
+  {
+   "k": "pl_shoreditch",
+   "name": "Powerleague Shoreditch",
+   "area": "East",
+   "station": "Shoreditch High St",
+   "format": "5 and 7-a-side",
+   "size": "",
+   "price": "5s £36-99.50 per 40 min, 7s £79.50-204",
+   "from": 54,
+   "link": "https://playfinder.com/london/venue/powerleague-shoreditch/football-7-a-side-36030",
+   "note": "Per 40 min",
+   "better": 0,
+   "mins": 26,
+   "route": "walk 12 min > Elizabeth line to Whitechapel > Windrush to Shoreditch High Street > walk 4 min",
+   "free": null
+  },
+  {
+   "k": "whitechapel",
+   "name": "Whitechapel Sports Centre",
+   "area": "East",
+   "station": "Whitechapel",
+   "format": "7-a-side",
+   "size": "",
+   "price": "£68.90-80.25",
+   "from": 68.9,
+   "link": "https://playfinder.com/london/venue/whitechapel-sports-centre/football-7-a-side-38445",
+   "note": "",
+   "better": 0,
+   "mins": 22,
+   "route": "walk 12 min > Elizabeth line to Whitechapel > walk 7 min",
+   "free": null
+  },
+  {
+   "k": "waterloo",
+   "name": "Waterloo Wolf Turf",
+   "area": "South bank",
+   "station": "Waterloo / Lambeth North",
+   "format": "5-a-side",
+   "size": "",
+   "price": "£75-99",
+   "from": 75,
+   "link": "https://playfinder.com/london/venue/waterloo-wolf-turf/football-5-a-side-37134",
+   "note": "",
+   "better": 0,
+   "mins": 30,
+   "route": "walk 9 min > Jubilee to Waterloo > walk 11 min",
+   "free": null
+  },
+  {
+   "k": "marlborough",
+   "name": "Marlborough Sports Garden",
+   "area": "South bank",
+   "station": "Borough",
+   "format": "5-a-side 3G",
+   "size": "",
+   "price": "On calendar",
+   "from": null,
+   "link": "https://playfinder.com/london/venue/marlborough-sports-garden/football-5-a-side-37857",
+   "note": "",
+   "better": 0,
+   "mins": 29,
+   "route": "walk 9 min > Jubilee to London Bridge > Bus 343 to Southwark Street > walk 5 min",
+   "free": null
+  },
+  {
+   "k": "mint",
+   "name": "Mint Street Park",
+   "area": "South bank",
+   "station": "Borough",
+   "format": "5-a-side",
+   "size": "",
+   "price": "On calendar",
+   "from": null,
+   "link": "https://playfinder.com/london/venue/mintstreet-gardens/football-5-a-side-pitch-93017",
+   "note": "",
+   "better": 0,
+   "mins": 30,
+   "route": "walk 9 min > Jubilee to London Bridge > Northern to Borough > walk 8 min",
+   "free": null
+  },
+  {
+   "k": "leathermarket",
+   "name": "Leathermarket Gardens",
+   "area": "South bank",
+   "station": "London Bridge",
+   "format": "5-a-side",
+   "size": "",
+   "price": "On calendar",
+   "from": null,
+   "link": "https://playfinder.com/london/venue/leathermarket-gardens/football-5-a-side-92859",
+   "note": "",
+   "better": 0,
+   "mins": 27,
+   "route": "walk 9 min > Jubilee to London Bridge > walk 12 min",
+   "free": null
+  },
+  {
+   "k": "pl_vauxhall",
+   "name": "Powerleague Vauxhall",
+   "area": "South bank",
+   "station": "Vauxhall / Kennington",
+   "format": "5 and 7-a-side",
+   "size": "",
+   "price": "5s £59.50-79.50, 7s £79-94.50",
+   "from": 59.5,
+   "link": "https://playfinder.com/london/venue/powerleague-vauxhall/football-7-a-side-36087",
+   "note": "",
+   "better": 0,
+   "mins": 44,
+   "route": "walk 9 min > Jubilee to Waterloo > walk 7 min > Bus C10 to Lambeth Palace > walk 10 min",
+   "free": null
+  },
+  {
+   "k": "vauxhallrhino",
+   "name": "Vauxhall Rhino Turf",
+   "area": "South bank",
+   "station": "Kennington / Vauxhall",
+   "format": "5 and 7-a-side",
+   "size": "",
+   "price": "5s £65-70, 7s £96",
+   "from": 65,
+   "link": "https://playfinder.com/london/venue/vauxhall-rhino-turf/football-5-a-side-34945",
+   "note": "",
+   "better": 0,
+   "mins": 41,
+   "route": "walk 9 min > Jubilee to Waterloo > walk 7 min > Bus 59 to Fitzalan Street > walk 7 min",
+   "free": null
+  },
+  {
+   "k": "stjoseph",
+   "name": "St Joseph's George Row",
+   "area": "Bermondsey",
+   "station": "Bermondsey",
+   "format": "7v7 astro",
+   "size": "20x30m",
+   "price": "£77.77",
+   "from": 77.77,
+   "link": "https://schoolhire.co.uk/london-southwark/stjosephsgeorgerow/football-pitch/30426",
+   "note": "SchoolHire",
+   "better": 0,
+   "mins": 25,
+   "route": "walk 9 min > Jubilee to Bermondsey > walk 12 min",
+   "free": [
+    [
+     "2026-12-21",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-22",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-23",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-24",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-25",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-26",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-27",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-28",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-29",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-30",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2026-12-31",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-01",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-02",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-03",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-04",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-05",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-06",
+     "17:00-19:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-06",
+     "20:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-07",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-08",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-09",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-10",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-11",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-12",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-13",
+     "17:00-19:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-13",
+     "20:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-14",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-15",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-16",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-17",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-18",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-19",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-20",
+     "17:00-19:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-20",
+     "20:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-21",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-22",
+     "17:00-22:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-23",
+     "09:00-18:00",
+     "Astro Pitch"
+    ],
+    [
+     "2027-01-24",
+     "09:00-18:00",
+     "Astro Pitch"
+    ]
+   ]
+  },
+  {
+   "k": "harris",
+   "name": "Harris Academy Bermondsey",
+   "area": "Bermondsey",
+   "station": "Bermondsey",
+   "format": "3G pitch (thirds or full)",
+   "size": "",
+   "price": "Third £105, full £299",
+   "from": 105,
+   "link": "https://schoolhire.co.uk/london-southwark/harrisbermondsey/football-pitch/36139",
+   "note": "SchoolHire",
+   "better": 0,
+   "mins": 33,
+   "route": "walk 9 min > Jubilee to Bermondsey > walk 20 min",
+   "free": [
+    [
+     "2026-12-21",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-22",
+     "18:00-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-23",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-24",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-25",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-26",
+     "08:00-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-27",
+     "08:00-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-28",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-29",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-30",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2026-12-31",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-01",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-02",
+     "08:00-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-03",
+     "08:00-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-06",
+     "16:30-17:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-08",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-09",
+     "15:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-10",
+     "08:00-09:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-10",
+     "10:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-13",
+     "16:30-17:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-15",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-16",
+     "15:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-17",
+     "08:00-09:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-17",
+     "10:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-20",
+     "16:30-17:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-22",
+     "16:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-23",
+     "15:30-20:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-24",
+     "08:00-09:00",
+     "3G Pitches"
+    ],
+    [
+     "2027-01-24",
+     "10:30-20:00",
+     "3G Pitches"
+    ]
+   ]
+  },
+  {
+   "k": "sacredheart",
+   "name": "Sacred Heart Camberwell",
+   "area": "South bank",
+   "station": "Oval",
+   "format": "5-a-side all-weather",
+   "size": "",
+   "price": "£64.05 weekday, £84 weekend",
+   "from": 64.05,
+   "link": "https://schoolhire.co.uk/london-southwark/shcs/football-pitch/13823",
+   "note": "SchoolHire",
+   "better": 0,
+   "mins": 45,
+   "route": "walk 9 min > Jubilee to London Bridge > Northern to Oval > Bus 185 to County Grove > walk 3 min",
+   "free": [
+    [
+     "2026-12-21",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-02",
+     "10:00-18:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-04",
+     "19:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-05",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-06",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-07",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-08",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-09",
+     "10:00-18:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-10",
+     "10:00-18:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-11",
+     "19:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-12",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-13",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-14",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-15",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-16",
+     "10:00-18:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-17",
+     "10:00-18:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-18",
+     "19:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-19",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-20",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-21",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-22",
+     "18:30-21:30",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-23",
+     "10:00-18:00",
+     "All Weather Pitch"
+    ],
+    [
+     "2027-01-24",
+     "10:00-18:00",
+     "All Weather Pitch"
+    ]
+   ]
+  },
+  {
+   "k": "royaldocks",
+   "name": "Royal Docks (current)",
+   "area": "Current",
+   "station": "Custom House",
+   "format": "Half 3G",
+   "size": "half 48x48m",
+   "price": "£54",
+   "from": 54,
+   "link": "",
+   "note": "What you use now",
+   "better": 0,
+   "mins": 27,
+   "route": "walk 12 min > Elizabeth line to Custom House > Bus 304 to Victoria Dock Road > walk 4 min",
+   "free": null
+  },
+  {
+   "k": "ggs",
+   "name": "GGS (current)",
+   "area": "Current",
+   "station": "Island Gardens",
+   "format": "6v6 half pitch",
+   "size": "half 44.4x27m",
+   "price": "£56",
+   "from": 56,
+   "link": "https://ggcb.co.uk",
+   "note": "What you use now",
+   "better": 0,
+   "mins": 18,
+   "route": "walk 4 min > Bus D7 to George Green's School > walk 5 min",
+   "free": null
+  }
+ ]
+}
