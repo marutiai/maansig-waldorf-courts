@@ -703,18 +703,66 @@
   },
   {
    "k": "whitechapel",
-   "name": "Whitechapel Sports Centre",
+   "name": "Whitechapel Sports Centre (PlayFootball)",
    "area": "East",
    "station": "Whitechapel",
-   "format": "7-a-side",
-   "size": "",
-   "price": "£68.90-80.25",
-   "from": 68.9,
-   "link": "https://playfinder.com/london/venue/whitechapel-sports-centre/football-7-a-side-38445",
-   "note": "",
+   "format": "7-a-side 3G, full pitch only",
+   "size": "about 2,400 m2 (~2x GGS half)",
+   "price": "£124 weekday eve, £106.45 Sat (checked 21 Dec)",
+   "from": 106.45,
+   "link": "https://partners.playfootball.net/MakeABooking/Whitechapel",
+   "note": "60 min slots. Price per pitch. Cancel 48h ahead. Closes 16:00 weekends. Free slots = spot check only",
    "better": 0,
    "mins": 22,
    "route": "walk 12 min > Elizabeth line to Whitechapel > walk 7 min",
+   "free": [
+    [
+     "2027-01-06",
+     "18:00-21:00",
+     "7-a-side pitch"
+    ],
+    [
+     "2027-01-09",
+     "11:00-12:00",
+     "7-a-side pitch"
+    ],
+    [
+     "2027-01-09",
+     "13:00-14:00",
+     "7-a-side pitch"
+    ]
+   ]
+  },
+  {
+   "k": "wc_indoor",
+   "name": "Whitechapel Indoor Pitch",
+   "area": "East",
+   "station": "Shadwell",
+   "format": "5-a-side indoor",
+   "size": "",
+   "price": "On calendar",
+   "from": null,
+   "link": "https://playfinder.com/london/venue/whitechapel-indoor-pitch/football-5-a-side-40083",
+   "note": "Indoor, weather-proof",
+   "better": 0,
+   "mins": 26,
+   "route": "walk 8 min > DLR to Shadwell > walk 9 min",
+   "free": null
+  },
+  {
+   "k": "johnscurr",
+   "name": "John Scurr Primary School",
+   "area": "East",
+   "station": "Stepney Green / Whitechapel",
+   "format": "5-a-side 3G",
+   "size": "",
+   "price": "On calendar",
+   "from": null,
+   "link": "https://playfinder.com/london/venue/john-scurr-primary-school/football-5-a-side-40084",
+   "note": "",
+   "better": 0,
+   "mins": 28,
+   "route": "walk 12 min > Elizabeth line to Whitechapel > walk 13 min",
    "free": null
   },
   {
